@@ -29,6 +29,13 @@ jobs:
           path: profile/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Embed IBM Plex Sans JP
+        run: |
+          pip install --quiet fonttools brotli
+          bun scripts/embed-font.ts profile/stats.svg profile/top-langs.svg
+
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"
