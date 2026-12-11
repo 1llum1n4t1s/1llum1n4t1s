@@ -29,12 +29,60 @@ jobs:
           path: profile/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Generate pin card (Lhamiel)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=Lhamiel&theme=tokyonight&hide_border=true&description_lines_count=3
+          path: profile/pin-Lhamiel.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate pin card (ReplaceTranslator)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=ReplaceTranslator&theme=tokyonight&hide_border=true&description_lines_count=3
+          path: profile/pin-ReplaceTranslator.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate pin card (RealTimeTranslator)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=RealTimeTranslator&theme=tokyonight&hide_border=true&description_lines_count=3
+          path: profile/pin-RealTimeTranslator.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate pin card (WebRestrictionRemoval)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=WebRestrictionRemoval&theme=tokyonight&hide_border=true&description_lines_count=3
+          path: profile/pin-WebRestrictionRemoval.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate pin card (Prunlet)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=Prunlet&theme=tokyonight&hide_border=true&description_lines_count=3
+          path: profile/pin-Prunlet.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate pin card (Skilvella)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=Skilvella&theme=tokyonight&hide_border=true&description_lines_count=3
+          path: profile/pin-Skilvella.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: oven-sh/setup-bun@v2
 
       - name: Embed IBM Plex Sans JP
         run: |
           pip install --quiet fonttools brotli
-          bun scripts/embed-font.ts profile/stats.svg profile/top-langs.svg
+          bun scripts/embed-font.ts profile/*.svg
 
       - name: Commit cards
         run: |

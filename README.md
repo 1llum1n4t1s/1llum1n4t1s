@@ -28,3 +28,14 @@
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=1llum1n4t1s&theme=tokyonight&hide_border=true" alt="GitHub Streak">
 </p>
+
+<h3 align="center">Projects</h3>
+
+<p align="center">
+  <a href="https://github.com/1llum1n4t1s/Lhamiel"><img src="./profile/pin-Lhamiel.svg" alt="Lhamiel" width="49%"></a>
+  <a href="https://github.com/1llum1n4t1s/ReplaceTranslator"><img src="./profile/pin-ReplaceTranslator.svg" alt="ReplaceTranslator" width="49%"></a>
+  <a href="https://github.com/1llum1n4t1s/RealTimeTranslator"><img src="./profile/pin-RealTimeTranslator.svg" alt="RealTimeTranslator" width="49%"></a>
+  <a href="https://github.com/1llum1n4t1s/WebRestrictionRemoval"><img src="./profile/pin-WebRestrictionRemoval.svg" alt="WebRestrictionRemoval" width="49%"></a>
+  <a href="https://github.com/1llum1n4t1s/Prunlet"><img src="./profile/pin-Prunlet.svg" alt="Prunlet" width="49%"></a>
+  <a href="https://github.com/1llum1n4t1s/Skilvella"><img src="./profile/pin-Skilvella.svg" alt="Skilvella" width="49%"></a>
+</p>
