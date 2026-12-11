@@ -30,7 +30,14 @@ try {
     if (svg.includes(MARK)) continue; // 埋め込み済み
 
     // 表示される文字（タグの外と title）だけを集める
-    const text = [...new Set(svg.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, " ").replace(/&[a-z#0-9]+;/gi, " "))]
+    // 日本語は &#21521; のような数値文字参照で書かれるので、文字に戻してから集める
+    const visible = svg
+      .replace(/<style[\s\S]*?<\/style>/g, "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+      .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+      .replace(/&[a-z]+;/gi, " ");
+    const text = [...new Set(visible)]
       .join("") + "0123456789.,%:'()-+ ";
 
     const faces: string[] = [];
