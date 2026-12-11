@@ -1,0 +1,21 @@
+<p align="center">
+  <img src="./banner.jpg" alt="banner" width="100%">
+</p>
+
+<h2 align="center">ゆろち / 1llum1n4t1s</h2>
+
+<p align="center">
+  Windows アプリ・ブラウザー拡張・開発ツールを作っています。今は Claude と一緒に開発中！
+</p>
+
+<p align="center">
+  <a href="https://kagayoi.com/"><img src="https://img.shields.io/badge/Website-kagayoi.com-5b5bd6?style=for-the-badge" alt="Website"></a>
+  <a href="https://x.com/KagayoiJP"><img src="https://img.shields.io/badge/X-@KagayoiJP-000000?style=for-the-badge&logo=x" alt="X"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust" alt="Rust">
+  <img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet" alt="C#">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Bun-000000?style=flat-square&logo=bun" alt="Bun">
+</p>
