@@ -19,3 +19,12 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Bun-000000?style=flat-square&logo=bun" alt="Bun">
 </p>
+
+<p align="center">
+  <img src="./profile/stats.svg" alt="GitHub Stats" height="170">
+  <img src="./profile/top-langs.svg" alt="Top Languages" height="170">
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=1llum1n4t1s&theme=tokyonight&hide_border=true" alt="GitHub Streak">
+</p>
