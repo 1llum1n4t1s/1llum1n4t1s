@@ -13,7 +13,7 @@ if (!login) throw new Error("GITHUB_REPOSITORY_OWNER が必要");
 type Pin = { owner: string; name: string; url: string };
 
 // README に載せるリポジトリ（最大6件、"owner/name" か "name"）。GitHub 標準の固定は使わない。
-const REPOS = ["Kiriha", "WebRestrictionRemoval", "Skilvella", "Plumivox", "Scriptura", "Vigilia"];
+const REPOS = ["Kiriha", "WebRestrictionRemoval", "Skilvella", "Edictora", "Scriptura", "Vigilia"];
 
 function pinned(): Pin[] {
   return REPOS.slice(0, MAX).map((r) => {
