@@ -33,11 +33,6 @@
 
 <!-- pins:start -->
 <p align="center">
-  <a href="https://github.com/1llum1n4t1s/KG.versatile_audio_super_resolution"><img src="./profile/pin-1.svg" alt="KG.versatile_audio_super_resolution" width="49%"></a>
-  <a href="https://github.com/1llum1n4t1s/RaindropShortcut"><img src="./profile/pin-2.svg" alt="RaindropShortcut" width="49%"></a>
-  <a href="https://github.com/1llum1n4t1s/CRDebugger"><img src="./profile/pin-3.svg" alt="CRDebugger" width="49%"></a>
-  <a href="https://github.com/1llum1n4t1s/SuperLightLogger"><img src="./profile/pin-4.svg" alt="SuperLightLogger" width="49%"></a>
-  <a href="https://github.com/1llum1n4t1s/TurnOffTheDisplay"><img src="./profile/pin-5.svg" alt="TurnOffTheDisplay" width="49%"></a>
-  <a href="https://github.com/1llum1n4t1s/Kiriha"><img src="./profile/pin-6.svg" alt="Kiriha" width="49%"></a>
+  <a href="https://github.com/1llum1n4t1s/Kiriha"><img src="./profile/pin-1.svg" alt="Kiriha" width="49%"></a>
 </p>
 <!-- pins:end -->
