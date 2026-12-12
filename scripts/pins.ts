@@ -33,6 +33,9 @@ if (mode === "list") {
   if (!out) throw new Error("GITHUB_OUTPUT が無い");
   pins.forEach((p, i) => appendFileSync(out, `owner_${i + 1}=${p.owner}\nrepo_${i + 1}=${p.name}\n`));
   console.log(pins.map((p) => `${p.owner}/${p.name}`).join("\n"));
+} else if (mode === "readme" && pins.length === 0) {
+  // 固定済みが一時的に0件でも Projects 欄を空にしない（今の README とカードを残す）
+  console.log("固定済みが0件のため、README と pin カードは変更しない");
 } else if (mode === "readme") {
   const cells = pins.map(
     (p, i) => `  <a href="${p.url}"><img src="./profile/pin-${i + 1}.svg" alt="${p.name}" width="49%"></a>`,
