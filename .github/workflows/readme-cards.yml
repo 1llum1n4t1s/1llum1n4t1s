@@ -34,8 +34,6 @@ jobs:
       - name: Read pinned repositories
         id: pins
         run: bun scripts/pins.ts list
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate pin card 1
         if: steps.pins.outputs.repo_1 != ''
@@ -93,8 +91,6 @@ jobs:
 
       - name: Update Projects in README
         run: bun scripts/pins.ts readme
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Embed IBM Plex Sans JP
         run: |

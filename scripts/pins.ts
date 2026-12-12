@@ -1,31 +1,28 @@
-// プロフィールの「固定済み」（最大6件）を読み、pin カードの生成と README の Projects 欄をそれに合わせる。
+// 下の REPOS（最大6件）に合わせて、pin カードの生成と README の Projects 欄を作る。
 // 使い方:
-//   bun scripts/pins.ts list    … 固定済みを GITHUB_OUTPUT に owner_N / repo_N（N は 1〜6）として書く
+//   bun scripts/pins.ts list    … REPOS を GITHUB_OUTPUT に owner_N / repo_N（N は 1〜6）として書く
 //   bun scripts/pins.ts readme  … README の <!-- pins:start --> 〜 <!-- pins:end --> を作り直し、使わない pin カードを消す
-// 必要な環境変数: GITHUB_TOKEN、GITHUB_REPOSITORY_OWNER（list と readme の両方）
+// 必要な環境変数: GITHUB_REPOSITORY_OWNER（list と readme の両方）
 
 import { appendFileSync, readdirSync, rmSync } from "node:fs";
 
 const MAX = 6;
 const login = process.env.GITHUB_REPOSITORY_OWNER;
-const token = process.env.GITHUB_TOKEN;
-if (!login || !token) throw new Error("GITHUB_TOKEN と GITHUB_REPOSITORY_OWNER が必要");
+if (!login) throw new Error("GITHUB_REPOSITORY_OWNER が必要");
 
 type Pin = { owner: string; name: string; url: string };
 
-async function pinned(): Promise<Pin[]> {
-  const query = `query($login:String!){user(login:$login){pinnedItems(first:${MAX},types:REPOSITORY){nodes{... on Repository{name url owner{login}}}}}}`;
-  const res = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query, variables: { login } }),
+// README に載せるリポジトリ（最大6件、"owner/name" か "name"）。GitHub 標準の固定は使わない。
+const REPOS = ["Kiriha"];
+
+function pinned(): Pin[] {
+  return REPOS.slice(0, MAX).map((r) => {
+    const [owner, name] = r.includes("/") ? r.split("/") : [login!, r];
+    return { owner, name, url: `https://github.com/${owner}/${name}` };
   });
-  const json: any = await res.json();
-  if (!res.ok || json.errors) throw new Error(`固定済みを取得できない: ${JSON.stringify(json.errors ?? res.status)}`);
-  return json.data.user.pinnedItems.nodes.map((n: any) => ({ owner: n.owner.login, name: n.name, url: n.url }));
 }
 
-const pins = await pinned();
+const pins = pinned();
 const mode = process.argv[2];
 
 if (mode === "list") {
@@ -33,9 +30,6 @@ if (mode === "list") {
   if (!out) throw new Error("GITHUB_OUTPUT が無い");
   pins.forEach((p, i) => appendFileSync(out, `owner_${i + 1}=${p.owner}\nrepo_${i + 1}=${p.name}\n`));
   console.log(pins.map((p) => `${p.owner}/${p.name}`).join("\n"));
-} else if (mode === "readme" && pins.length === 0) {
-  // 固定済みが一時的に0件でも Projects 欄を空にしない（今の README とカードを残す）
-  console.log("固定済みが0件のため、README と pin カードは変更しない");
 } else if (mode === "readme") {
   const cells = pins.map(
     (p, i) => `  <a href="${p.url}"><img src="./profile/pin-${i + 1}.svg" alt="${p.name}" width="49%"></a>`,
