@@ -11,23 +11,23 @@ const MAX = 6;
 const login = process.env.GITHUB_REPOSITORY_OWNER;
 if (!login) throw new Error("GITHUB_REPOSITORY_OWNER が必要");
 
-type Pin = { owner: string; name: string; url: string; icon: string; plate?: boolean };
+type Pin = { owner: string; name: string; url: string; icon: string };
 
 // README に載せるリポジトリ（最大6件、"owner/name" か "name"）と、そのリポジトリ内のアイコン。GitHub 標準の固定は使わない。
-// アイコンは PNG か、PNG を埋め込んだ SVG。plate は暗い色のアイコンの後ろに明るい下地を敷く。
+// アイコンは PNG か、PNG を埋め込んだ SVG。
 const REPOS = [
   { repo: "Kiriha", icon: "src/Kiriha/icon/app_icon.png" },
   { repo: "WebRestrictionRemoval", icon: "icons/icon.svg" },
   { repo: "Skilvella", icon: "static/icons/icon-128.png" },
-  { repo: "Edictora", icon: "icon/app_icon.png", plate: true },
+  { repo: "Edictora", icon: "icon/app_icon.png" },
   { repo: "Scriptura", icon: "assets/icons/icon-128.png" },
   { repo: "KuzuKey", icon: "frontend/src-tauri/icons/128x128.png" },
 ];
 
 function pinned(): Pin[] {
-  return REPOS.slice(0, MAX).map(({ repo, icon, plate }) => {
+  return REPOS.slice(0, MAX).map(({ repo, icon }) => {
     const [owner, name] = repo.includes("/") ? repo.split("/") : [login!, repo];
-    return { owner, name, url: `https://github.com/${owner}/${name}`, icon, plate };
+    return { owner, name, url: `https://github.com/${owner}/${name}`, icon };
   });
 }
 
@@ -61,8 +61,7 @@ if (mode === "list") {
     // 見出しのリポジトリ記号を差し替え、大きくなった分だけリポジトリ名を右へずらす
     const mark = /<svg\s+class="icon"[\s\S]*?<\/svg>([\s\S]*?)translate\(25, 0\)/;
     if (!mark.test(svg)) throw new Error(`差し替える場所が無い: ${path}`);
-    const plate = p.plate ? `<rect x="0" y="-18" width="24" height="24" rx="5" fill="#e6edf3"/>` : "";
-    const image = `${plate}<image href="${await iconData(p)}" x="0" y="-18" width="24" height="24"/>`;
+    const image = `<image href="${await iconData(p)}" x="0" y="-18" width="24" height="24"/>`;
     await Bun.write(path, svg.replace(mark, (_, between) => `${image}${between}translate(32, 0)`));
     console.log(`アイコン: ${path} ${p.name}`);
   }
