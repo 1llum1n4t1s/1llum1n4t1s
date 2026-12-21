@@ -6,7 +6,7 @@ GitHub プロフィール（`1llum1n4t1s/1llum1n4t1s`）の README と、それ�
 
 - `README.md`: プロフィールに表示される本体。利用者向けの説明書ではないので、使い方の節は足さない。
 - `profile/*.svg`: CI（`.github/workflows/readme-cards.yml`）が毎日生成・コミットする。手で編集しても次の実行で上書きされるため、見た目を変えるときはワークフローの `options` かスクリプトを直す。
-- `scripts/pins.ts`: `REPOS` に並べたリポジトリ（最大6件、GitHub 標準の固定とは無関係）の出力（`list`）と README の Projects 欄の再生成（`readme`）。Projects 欄の顔ぶれを変えるときは `REPOS` を直す。
+- `scripts/pins.ts`: `REPOS` に並べたリポジトリ（最大6件、GitHub 標準の固定とは無関係）の出力（`list`）、pin カードへのアプリアイコンの差し込み（`icons`）、README の Projects 欄の再生成（`readme`）。Projects 欄の顔ぶれを変えるときは `REPOS` を直す。
 - `scripts/embed-font.ts`: SVG へ IBM Plex Sans JP のサブセットを埋め込む。
 - `banner.jpg`: README 先頭のバナー。
 

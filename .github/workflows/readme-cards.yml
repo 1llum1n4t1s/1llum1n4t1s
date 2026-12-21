@@ -89,6 +89,9 @@ jobs:
           path: profile/pin-6.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Add app icons to pin cards
+        run: bun scripts/pins.ts icons
+
       - name: Update Projects in README
         run: bun scripts/pins.ts readme
 
