@@ -34,7 +34,7 @@
 <!-- pins:start -->
 <p align="center">
   <a href="https://github.com/1llum1n4t1s/Kiriha"><img src="./profile/pin-1.svg" alt="Kiriha" width="49%"></a>
-  <a href="https://github.com/1llum1n4t1s/WebRestrictionRemoval"><img src="./profile/pin-2.svg" alt="WebRestrictionRemoval" width="49%"></a>
+  <a href="https://github.com/1llum1n4t1s/Vuora"><img src="./profile/pin-2.svg" alt="Vuora" width="49%"></a>
   <a href="https://github.com/1llum1n4t1s/Skilvella"><img src="./profile/pin-3.svg" alt="Skilvella" width="49%"></a>
   <a href="https://github.com/1llum1n4t1s/Edictora"><img src="./profile/pin-4.svg" alt="Edictora" width="49%"></a>
   <a href="https://github.com/1llum1n4t1s/Scriptura"><img src="./profile/pin-5.svg" alt="Scriptura" width="49%"></a>

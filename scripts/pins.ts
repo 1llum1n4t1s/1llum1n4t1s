@@ -17,7 +17,7 @@ type Pin = { owner: string; name: string; url: string; icon: string };
 // アイコンは PNG か、PNG を埋め込んだ SVG。
 const REPOS = [
   { repo: "Kiriha", icon: "src/Kiriha/icon/app_icon.png" },
-  { repo: "WebRestrictionRemoval", icon: "icons/icon.svg" },
+  { repo: "Vuora", icon: "icons/icon.svg" },
   { repo: "Skilvella", icon: "static/icons/icon-128.png" },
   { repo: "Edictora", icon: "icon/app_icon.png" },
   { repo: "Scriptura", icon: "assets/icons/icon-128.png" },
